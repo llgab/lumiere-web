@@ -45,6 +45,8 @@ O **Lumière** é uma aplicação web full-stack desenvolvida como projeto de po
 ### Demonstração do Projeto / Project Demonstration
 
 **Desktop video:**
-
+https://github.com/user-attachments/assets/9c93d809-ab97-4a55-a6d6-d25264765665
 
 **Mobile video:**
+https://github.com/user-attachments/assets/17554dbf-d019-4c1a-aaf2-d5a709c23a26
+
