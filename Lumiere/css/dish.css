@@ -1,0 +1,133 @@
+/* --- DISH DETAILS SECTION --- */
+.dish-section {
+    padding: 8rem 2rem 8rem 2rem;
+}
+
+.back-link {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 3rem;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: var(--accent-gold);
+}
+
+.dish-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* Left Side: Image */
+.dish-image-wrapper {
+    position: relative;
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    background-color: var(--bg-card);
+}
+
+.dish-image-wrapper img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+}
+
+.badge {
+    position: absolute;
+    top: 2.5rem;
+    left: 2.5rem;
+    background-color: rgba(10, 10, 10, 0.85);
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Right Side: Info */
+.dish-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.dish-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.dish-price {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--accent-gold);
+    margin-bottom: 2rem;
+}
+
+.dish-description {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+}
+
+/* Ingredients Box */
+.ingredients-box {
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+    margin-bottom: 2.5rem;
+}
+
+.ingredients-box h3 {
+    font-size: 1rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    color: var(--text-primary);
+}
+
+.ingredients-box p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.allergens-alert {
+    color: #ff6b6b !important;
+}
+
+.mt-1 {
+    margin-top: 1rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .dish-section {
+        padding: 6rem 1rem 0rem 1rem; /* Top, Right, Bottom, Left */
+    }
+
+    .dish-grid { 
+        grid-template-columns: 1fr; 
+        gap: 2rem;
+    }
+    
+    .dish-title {
+        font-size: 2.5rem;
+    }
+
+    /* Shrink the back link margin so it doesn't push content down too far */
+    .back-link {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Adjust badge spacing for smaller image */
+    .badge {
+        top: 1.5rem;
+        left: 1.5rem;
+    }
+}

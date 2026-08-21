@@ -1,0 +1,201 @@
+/* --- UTILITIES SPECIFIC TO RESERVATIONS --- */
+.text-center {
+    text-align: center;
+}
+
+.mt-3 {
+    margin-top: 3rem;
+}
+
+/* --- HERO SECTION --- */
+.hero-reservations {
+    padding: 10rem 0 6rem 0;
+    background: linear-gradient(rgba(8, 8, 8, 0.75), rgba(8, 8, 8, 0.95)), 
+                url('../img/hero.jpg') center/cover no-repeat;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-reservations h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 0.95rem;
+}
+
+/* --- FORM LAYOUT --- */
+.reservation-section {
+    padding: 6rem 2rem 8rem 2rem;
+}
+
+.form-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 4rem;
+}
+
+.form-section-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* --- INPUT STYLES --- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease;
+    border-radius: 0; /* Keep it sharp and minimalist */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+/* Make placeholder text slightly darker */
+input::placeholder,
+textarea::placeholder {
+    color: #444;
+}
+
+/* Fix calendar icon color for date input in webkit */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+/* --- CONFIRMATION SECTION --- */
+.confirmation-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.terms-text {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+.btn-submit {
+    background-color: var(--accent-gold);
+    color: #000;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-submit:hover {
+    background-color: #e0b467;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    /* 1. Shrink massive hero padding */
+    .hero-reservations {
+        padding: 7rem 1rem 3rem 1rem;
+    }
+
+    /* 2. Shrink page padding to fit mobile screens */
+    .reservation-section {
+        padding: 3rem 1rem 4rem 1rem;
+    }
+
+    /* 3. Reduce inner box padding to maximize input space */
+    .form-wrapper {
+        padding: 1.5rem;
+    }
+    
+    /* 4. Stack grid columns */
+    .form-grid-3, .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0; /* Removing gap because .form-group already has margin-bottom */
+    }
+    
+    .hero-reservations h1 {
+        font-size: 2.5rem;
+    }
+
+    /* 5. Make inputs slightly more compact */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+        padding: 0.8rem;
+    }
+
+    .form-section-title {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .terms-text {
+        font-size: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+}

@@ -1,0 +1,279 @@
+/* --- HERO SECTION FOR MENU --- */
+.hero-menu {
+    padding: 6rem 0;
+    background: linear-gradient(rgba(8, 8, 8, 0.6), rgba(8, 8, 8, 0.9)), 
+                url('../img/hero.jpg') center/cover no-repeat;
+    border-bottom: 1px solid var(--border-color);
+    padding-top: 8rem;
+}
+
+.hero-menu h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    color: var(--text-secondary);
+    max-width: 600px;
+    font-size: 0.95rem;
+}
+
+/* --- FILTER BAR --- */
+
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.filter-buttons button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    padding: 0.5rem 1.2rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+}
+
+/* --- SIGNATURE FILTER --- */
+
+.filter-buttons button.signature-filter {
+    color: var(--accent-gold);
+}
+
+.filter-buttons button.signature-filter:hover,
+.filter-buttons button.signature-filter.active {
+    color: var(--accent-gold);
+}
+
+.search-box input {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.6rem 1rem;
+    width: 250px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+}
+
+/* --- MENU GRIDS --- */
+.menu-section {
+    padding: 5rem 2rem;
+}
+
+.section-header {
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.2rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+/* --- CARD STYLING --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-img-wrapper {
+    position: relative;
+    padding: 1rem;
+}
+
+.card-img-wrapper img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background-color: rgba(10, 10, 10, 0.8);
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
+    font-size: 0.6rem;
+    padding: 0.3rem 0.6rem;
+    letter-spacing: 1px;
+}
+
+.card-content {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.8rem;
+}
+
+.card-header h3 {
+    font-size: 1.2rem;
+}
+
+.price {
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+}
+
+.card-content p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.view-details {
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.view-details:hover {
+    color: var(--text-primary);
+}
+
+/* --- RESPONSIVE MENU STYLES --- */
+@media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    /* --- LAYOUT & HEADER RESETS --- */
+
+    /* --- FILTER BAR FIXES --- */
+    .filter-section { 
+        flex-direction: column; 
+        gap: 1.5rem; 
+        align-items: stretch;
+        padding: 1.5rem 1rem; 
+    }
+
+    .filter-buttons {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .search-box input { 
+        width: 100%; 
+    }
+    
+    .hero-menu h1 { 
+        font-size: 2.5rem; 
+    }
+
+    .menu-section {
+        padding: 3rem 1rem;
+    }
+
+    /* --- FORCE 3 COLUMNS --- */
+    .grid-3 { 
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 0.5rem; 
+    }
+
+    /* --- MINIATURE CARD STYLING --- */
+    .card-img-wrapper {
+        padding: 0.5rem;
+    }
+
+    .card-img-wrapper img {
+        height: 90px; 
+    }
+
+    .badge {
+        top: 0.8rem;
+        left: 0.8rem;
+        font-size: 0.5rem;
+        padding: 0.2rem 0.4rem;
+    }
+
+    .card-content {
+        padding: 0 0.5rem 0.5rem 0.5rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        gap: 0.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-header h3 {
+        font-size: 0.75rem; 
+        line-height: 1.1;
+    }
+
+    .price {
+        font-size: 0.75rem;
+    }
+
+    /* Hides the description text entirely on mobile */
+    .card-content p {
+        display: none; 
+    }
+
+    .card-actions {
+        padding-top: 0.5rem;
+    }
+
+    .view-details {
+        font-size: 0.55rem;
+    }
+}
+

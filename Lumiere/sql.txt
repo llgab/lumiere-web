@@ -1,0 +1,300 @@
+-- Create the database
+CREATE DATABASE IF NOT EXISTS Lumiere;
+USE Lumiere;
+
+-- 1. Create the Categories Table
+CREATE TABLE IF NOT EXISTS categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+-- 2. Create the Dishes Table
+CREATE TABLE IF NOT EXISTS dishes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    category_id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    description TEXT,
+    ingredients TEXT,
+    allergens VARCHAR(255),
+    image_url VARCHAR(500),
+    badge VARCHAR(50),
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+);
+
+-- 3. Create the Reservations Table
+CREATE TABLE IF NOT EXISTS reservations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    res_date DATE NOT NULL,
+    res_time VARCHAR(20) NOT NULL,
+    guests VARCHAR(20) NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(50) NOT NULL,
+    requests TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. Insert some default categories so the "Add Dish" dropdown works
+INSERT INTO categories (name) VALUES 
+('Starters'), 
+('Mains'), 
+('Sides'),
+('Desserts'), 
+('Cocktails');
+
+
+-- ==========================================
+-- STARTERS
+-- ==========================================
+
+INSERT INTO dishes 
+(category_id, name, price, description, ingredients, allergens, image_url, badge)
+VALUES
+
+(1, 'Velouté de Champignons', 16.00,
+ 'A silky wild mushroom velouté finished with thyme oil and a delicate mushroom crisp.',
+ 'Wild mushrooms, shallots, cream, vegetable stock, thyme, olive oil',
+ 'Milk',
+ NULL,
+ NULL),
+
+(1, 'Tarte Fine aux Oignons', 18.00,
+ 'A delicate caramelized onion tart with Comté cheese and a touch of thyme.',
+ 'Puff pastry, caramelized onions, Comté, thyme, butter',
+ 'Milk, Wheat, Gluten',
+ NULL,
+ NULL),
+
+(1, 'Carpaccio de Saint-Jacques', 24.00,
+ 'Thinly sliced scallops served with citrus beurre blanc, fennel and delicate herbs.',
+ 'Scallops, lemon, orange, fennel, butter, chervil',
+ 'Molluscs, Milk',
+ NULL,
+ NULL),
+
+(1, 'Œuf Parfait', 17.00,
+ 'Slow-cooked egg served with asparagus, hazelnut cream and shaved Parmesan.',
+ 'Egg, asparagus, hazelnuts, Parmesan, cream, herbs',
+ 'Eggs, Nuts, Milk',
+ NULL,
+ NULL),
+
+(1, 'Terrine de Canard', 21.00,
+ 'Classic duck terrine served with toasted brioche, cornichons and a fig reduction.',
+ 'Duck, pork, fig, brioche, cornichons, spices',
+ 'Wheat, Gluten, Eggs, Milk',
+ NULL,
+ NULL),
+ 
+ (1, 'Foie Gras au Porto', 23.00,
+ 'Silky duck foie gras served with toasted brioche, pear compote and a delicate port reduction.',
+ 'Duck foie gras, brioche, pear, port wine, spices',
+ 'Wheat, Gluten, Eggs, Milk, Sulphites',
+ NULL,
+ NULL);
+
+
+-- ==========================================
+-- MAINS
+-- ==========================================
+
+INSERT INTO dishes 
+(category_id, name, price, description, ingredients, allergens, image_url, badge)
+VALUES
+
+(2, 'Boeuf au Jus', 42.00,
+ 'Slow-roasted beef tenderloin accompanied by a rich red wine jus, pomme purée and roasted shallots.',
+ 'Beef tenderloin, red wine, shallots, potatoes, butter, beef stock',
+ 'Milk, Sulphites',
+ NULL,
+ NULL),
+
+(2, 'Suprême de Volaille', 36.00,
+ 'Roasted chicken breast with wild mushrooms, pommes fondantes and a silky thyme jus.',
+ 'Chicken, wild mushrooms, potatoes, thyme, butter, chicken stock',
+ 'Milk',
+ NULL,
+ NULL),
+
+(2, 'Canard aux Cerises', 40.00,
+ 'Pan-seared duck breast served with cherry gastrique, roasted carrots and parsnip purée.',
+ 'Duck breast, cherries, carrots, parsnip, red wine vinegar, butter',
+ 'Milk, Sulphites',
+ NULL,
+ NULL),
+
+(2, 'Bar de Méditerranée', 38.00,
+ 'Crisp-skinned Mediterranean sea bass with saffron beurre blanc, fennel and baby potatoes.',
+ 'Sea bass, saffron, fennel, potatoes, white wine, butter',
+ 'Fish, Milk, Sulphites',
+ NULL,
+ NULL),
+
+(2, 'Filet de Bœuf Lumière', 48.00,
+ 'Perfectly seared beef tenderloin with black garlic jus, pommes Anna and seasonal vegetables.',
+ 'Beef tenderloin, black garlic, potatoes, butter, seasonal vegetables',
+ 'Milk',
+ NULL,
+ 'SIGNATURE'),
+ 
+ (2, 'Risotto aux Cèpes', 32.00,
+ 'Creamy Arborio rice with porcini mushrooms, aged Parmesan and fresh herbs.',
+ 'Arborio rice, porcini mushrooms, Parmesan, shallots, white wine, butter, herbs',
+ 'Milk, Sulphites',
+ NULL,
+ NULL);
+
+
+-- ==========================================
+-- SIDES
+-- ==========================================
+
+INSERT INTO dishes 
+(category_id, name, price, description, ingredients, allergens, image_url, badge)
+VALUES
+
+(3, 'Pommes Anna', 10.00,
+ 'Thinly layered potatoes baked slowly in clarified butter until crisp and golden.',
+ 'Potatoes, clarified butter, sea salt',
+ 'Milk',
+ NULL,
+ NULL),
+
+(3, 'Haricots Verts Amandine', 11.00,
+ 'Fine green beans finished with toasted almonds, brown butter and lemon.',
+ 'Green beans, almonds, butter, lemon',
+ 'Nuts, Milk',
+ NULL,
+ NULL),
+
+(3, 'Purée de Pommes de Terre', 9.00,
+ 'An exceptionally smooth potato purée enriched with cultured butter and cream.',
+ 'Potatoes, cultured butter, cream, sea salt',
+ 'Milk',
+ NULL,
+ NULL),
+
+(3, 'Carottes Glacées', 10.00,
+ 'Young carrots glazed with honey and orange, finished with fresh tarragon.',
+ 'Carrots, honey, orange, butter, tarragon',
+ 'Milk',
+ NULL,
+ NULL),
+
+(3, 'Champignons Rôtis', 12.00,
+ 'A selection of wild mushrooms roasted with garlic, shallots and fresh herbs.',
+ 'Wild mushrooms, garlic, shallots, butter, parsley',
+ 'Milk',
+ NULL,
+ NULL),
+ 
+ (3, 'Gratin Dauphinois', 12.00,
+ 'Thinly sliced potatoes slowly baked with garlic, cream and nutmeg until deeply golden.',
+ 'Potatoes, cream, garlic, nutmeg, butter',
+ 'Milk',
+ NULL,
+ NULL);
+
+
+-- ==========================================
+-- DESSERTS
+-- ==========================================
+
+INSERT INTO dishes 
+(category_id, name, price, description, ingredients, allergens, image_url, badge)
+VALUES
+
+(4, 'Crème Brûlée à la Vanille', 14.00,
+ 'Classic vanilla crème brûlée with a perfectly caramelized sugar crust.',
+ 'Cream, egg yolks, vanilla, sugar',
+ 'Eggs, Milk',
+ NULL,
+ NULL),
+
+(4, 'Tarte au Chocolat Noir Lumière', 16.00,
+ 'A refined dark chocolate tart served with crème fraîche and fleur de sel.',
+ 'Dark chocolate, butter, cream, flour, eggs, sugar, fleur de sel',
+ 'Wheat, Gluten, Eggs, Milk',
+ NULL,
+ 'SIGNATURE'),
+
+(4, 'Poire Belle-Hélène', 15.00,
+ 'Poached pear with vanilla, warm chocolate sauce and delicate almond crumble.',
+ 'Pear, dark chocolate, vanilla, almonds, sugar, butter',
+ 'Nuts, Milk',
+ NULL,
+ NULL),
+
+(4, 'Mille-Feuille aux Framboises', 17.00,
+ 'Crisp layers of caramelized pastry with vanilla diplomat cream and fresh raspberries.',
+ 'Puff pastry, raspberries, vanilla, cream, eggs, sugar',
+ 'Wheat, Gluten, Eggs, Milk',
+ NULL,
+ NULL),
+
+(4, 'Soufflé au Grand Marnier', 18.00,
+ 'A warm, delicate orange soufflé served immediately with vanilla crème anglaise.',
+ 'Eggs, orange, Grand Marnier, vanilla, milk, sugar',
+ 'Eggs, Milk, Alcohol',
+ NULL,
+ NULL),
+ 
+ (4, 'Paris-Brest', 16.00,
+ 'A delicate choux pastry ring filled with praline mousseline cream and finished with toasted almonds.',
+ 'Choux pastry, hazelnuts, almonds, butter, cream, eggs, sugar',
+ 'Wheat, Gluten, Eggs, Milk, Nuts',
+ NULL,
+ NULL);
+
+
+-- ==========================================
+-- COCKTAILS
+-- ==========================================
+
+INSERT INTO dishes 
+(category_id, name, price, description, ingredients, allergens, image_url, badge)
+VALUES
+
+(5, 'Negroni', 17.00,
+ 'A timeless Italian aperitivo of gin, sweet vermouth and Campari, finished with an orange twist.',
+ 'Gin, Campari, sweet vermouth, orange',
+ 'Alcohol',
+ NULL,
+ NULL),
+
+(5, 'L''Intemporel', 17.00,
+ 'A classic cocktail of bourbon, aromatic bitters and sugar, finished with an orange twist.',
+ 'Bourbon, aromatic bitters, sugar, orange',
+ 'Alcohol',
+ NULL,
+ NULL),
+
+(5, 'Mojito', 15.00,
+ 'A refreshing combination of white rum, fresh lime, mint and sparkling water.',
+ 'White rum, lime, mint, sugar, sparkling water',
+ 'Alcohol',
+ NULL,
+ NULL),
+
+(5, 'Lavande Royale', 17.00,
+ 'A fragrant blend of lavender-infused gin, lemon and dry vermouth.',
+ 'Lavender-infused gin, lemon, dry vermouth, lavender syrup',
+ 'Sulphites',
+ NULL,
+ NULL),
+
+(5, 'Noir et Or Lumière', 18.00,
+ 'A sophisticated combination of cognac, coffee liqueur and bitters with a dark, aromatic finish.',
+ 'Cognac, coffee liqueur, aromatic bitters, orange',
+ 'Alcohol',
+ NULL,
+ 'SIGNATURE'),
+
+(5, 'Pomme Blanche', 15.00,
+ 'A crisp apple cocktail with Calvados, fresh apple, lemon and sparkling water.',
+ 'Calvados, apple juice, lemon, sparkling water, sugar',
+ 'Alcohol',
+ NULL,
+ NULL);
