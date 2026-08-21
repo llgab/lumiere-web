@@ -1,4 +1,4 @@
-# Lumière - Fine Dining Restaurant Website
+# Lumière - Fine Dining Restaurant Website 
 
 > **⚠️ Aviso Legal:** Este projeto (Lumière) é um restaurante fictício criado estritamente para fins educacionais e como projeto de portfólio de desenvolvimento web. Nenhum restaurante, profissional ou serviço mencionado aqui é real.
 
