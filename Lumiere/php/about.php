@@ -14,11 +14,14 @@ ob_start();
 
         <!-- STORY SECTION -->
         <section class="story-section container">
-            <div class="story-wrapper">
+            <div class="story-grid">
                 <div class="story-text">
                     <h2>Born Between Light & Shadow</h2>
                     <p>Founded with a rebellious spirit against the noise of modern culinary trends, Lumière was conceived as a sanctuary. We wanted to create a space where the outside world fades, allowing the purest elements of nature to speak through carefully considered cuisine and an atmosphere of quiet refinement.</p>
                     <p>Our journey began in the classical kitchens of France, where Chef Gustave Laurent studied the foundations of French cuisine before bringing that meticulous, time-honored discipline into the heart of the city. At Lumière, traditional technique meets minimalist architecture, creating an intimate setting where light, shadow, and flavor exist in perfect balance.</p>
+                </div>
+                <div class="story-image">
+                    <img src="../img/hero.jpg" alt="Lumière restaurant interior atmosphere">
                 </div>
             </div>
         </section>
@@ -72,13 +75,21 @@ ob_start();
                 <span class="section-label">Atmosphere</span>
                 <h2>Captured Moments</h2>
             </div>
-            <!-- Horizontal scrolling wrapper -->
-            <div class="gallery-slider">
-                <img src="../img/gal1.jpg" alt="Lumière dining room" class="gallery-img">
-                <img src="../img/gal2.jpg" alt="Lumière restaurant interior" class="gallery-img">
-                <img src="../img/gal3.jpg" alt="Guests sharing a table at Lumière" class="gallery-img">
-                <img src="../img/gal4.jpg" alt="Lumière dining room at night" class="gallery-img">
-                <img src="../img/gal5.jpg" alt="Intimate dining atmosphere at Lumière" class="gallery-img">
+            <div class="gallery-grid">
+                <!-- 1. Fixed square image -->
+                <img src="../img/gal1.jpg" alt="Lumière dining room" class="gallery-img square">
+
+                <!-- 2. Tall image -->
+                <img src="../img/gal2.jpg" alt="Lumière restaurant interior" class="gallery-img tall">
+
+                <!-- 3. Tall image -->
+                <img src="../img/gal3.jpg" alt="Guests sharing a table at Lumière" class="gallery-img tall">
+
+                <!-- 4. Wide image -->
+                <img src="../img/gal4.jpg" alt="Lumière dining room at night" class="gallery-img wide">
+
+                <!-- 5. Wide image -->
+                <img src="../img/gal5.jpg" alt="Intimate dining atmosphere at Lumière" class="gallery-img wide">
             </div>
         </section>
     </main>

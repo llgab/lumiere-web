@@ -29,13 +29,14 @@
 
 /* --- STORY SECTION --- */
 .story-section {
-    padding: 8rem 2rem;
+    padding: 6rem 2rem;
 }
 
-.story-wrapper {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
 }
 
 .story-text h2 {
@@ -46,8 +47,14 @@
 .story-text p {
     color: var(--text-secondary);
     margin-bottom: 1.5rem;
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.8;
+}
+
+.story-image img {
+    height: 500px;
+    width: 100%;
+    object-fit: cover;
 }
 
 /* --- PHILOSOPHY SECTION --- */
@@ -131,44 +138,22 @@
     margin-bottom: 3rem;
 }
 
-/* --- GALLERY SECTION (Horizontal Scroll) --- */
+/* --- GALLERY SECTION (DESKTOP MASONRY GRID) --- */
 .gallery-section {
     padding: 4rem 2rem 8rem 2rem;
 }
 
-.gallery-slider {
-    display: flex;
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 250px;
     gap: 1.5rem;
-    overflow-x: auto;
-    padding-bottom: 2rem; /* Space for the scrollbar */
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-}
-
-/* Custom themed scrollbar */
-.gallery-slider::-webkit-scrollbar {
-    height: 8px; 
-}
-
-.gallery-slider::-webkit-scrollbar-track {
-    background: var(--bg-card); 
-    border-radius: 4px;
-}
-
-.gallery-slider::-webkit-scrollbar-thumb {
-    background: var(--accent-gold); 
-    border-radius: 4px;
-}
-
-.gallery-slider::-webkit-scrollbar-thumb:hover {
-    background: #e0b467; 
 }
 
 .gallery-img {
-    flex: 0 0 28%; /* Show 3 images plus a peek of the 4th */
-    height: 400px;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    scroll-snap-align: center;
     transition: transform 0.3s ease;
 }
 
@@ -176,36 +161,34 @@
     transform: scale(1.02);
 }
 
-/* --- RESPONSIVE ABOUT STYLES --- */
-@media (max-width: 1024px) {
-    .chef-grid { 
-        grid-template-columns: 1fr; 
-        gap: 3rem; 
-    }
-    .philosophy-grid { 
-        grid-template-columns: 1fr; 
-    }
-    .philosophy-card { 
-        border-left: none; 
-        border-top: 1px solid var(--border-color); 
-        padding: 2rem 0; 
-    }
-    .philosophy-card:first-child { 
-        border-top: none; 
-    }
-    
-    /* Tablet: Show 2 images + a peek of the 3rd */
-    .gallery-img {
-        flex: 0 0 45%; 
-    }
+.gallery-img.square {
+    grid-row: span 2;
+    grid-column: span 2;
 }
 
-@media (max-width: 600px) {
-    .hero-about h1 { 
-        font-size: 2.5rem; 
-    }
+.gallery-img.wide {
+    grid-column: span 2;
+}
+
+.gallery-img.tall {
+    grid-row: span 2;
+}
+
+/* --- RESPONSIVE TABLET STYLES --- */
+@media (max-width: 1024px) {
+    .story-grid, .chef-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .philosophy-card { border-left: none; border-top: 1px solid var(--border-color); padding: 2rem 0; }
+    .philosophy-card:first-child { border-top: none; }
     
-    /* Added .gallery-section here to shrink the bottom gap! */
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-img.tall { grid-column: span 1; }
+}
+
+/* --- RESPONSIVE MOBILE STYLES (YOUR FIXES) --- */
+@media (max-width: 600px) {
+    .hero-about h1 { font-size: 2.5rem; }
+    
     .story-section, .chef-section, .gallery-section {
         padding: 2rem 1rem;
     }
@@ -214,9 +197,39 @@
         height: 400px;
     }
 
-    /* Mobile: Show 1 image + a peek of the 2nd */
-    .gallery-img {
-        flex: 0 0 75%; 
+    /* 1. HIDE STORY IMAGE ON MOBILE */
+    .story-image {
+        display: none;
+    }
+
+    /* 2. CONVERT GALLERY GRID TO HORIZONTAL SCROLL ON MOBILE */
+    .gallery-grid { 
+        display: flex; /* Overrides the desktop grid */
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .gallery-grid::-webkit-scrollbar {
+        height: 6px; 
+    }
+    .gallery-grid::-webkit-scrollbar-track {
+        background: var(--bg-card); 
+    }
+    .gallery-grid::-webkit-scrollbar-thumb {
+        background: var(--accent-gold); 
+        border-radius: 4px;
+    }
+
+    /* Make all images uniform size for the mobile slider */
+    .gallery-img, 
+    .gallery-img.square, 
+    .gallery-img.wide, 
+    .gallery-img.tall { 
+        flex: 0 0 80%; 
         height: 300px; 
+        scroll-snap-align: center;
     }
 }

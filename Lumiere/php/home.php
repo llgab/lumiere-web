@@ -56,6 +56,7 @@ ob_start();
                 </div>
                 <p style="color: var(--text-muted); font-size: 0.9rem;">View our full seasonal menu, rotating with nature<br>to ensure absolute peak flavor profiles.</p>
             </div>
+            
             <div class="cards-grid">
                 <?php if (empty($signatureDishes)): ?>
                     <p style="color: var(--text-muted);">No signature creations found. Add some from your admin dashboard!</p>
@@ -75,6 +76,12 @@ ob_start();
                     <?php endforeach; ?>
                 <?php endif; ?>
             </div>
+
+            <!-- NEW: Button to full menu -->
+            <div style="text-align: center; margin-top: 3.5rem;">
+                <a href="menu.php" class="btn btn-secondary">View Full Menu</a>
+            </div>
+            
         </section>
 
         <!-- QUOTE SECTION -->
