@@ -9,7 +9,6 @@ $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
-    // Note: For a live site, you'll eventually want to hash this instead of using plain text!
     $admin_password = '123'; 
 
     if ($password === $admin_password) {
@@ -46,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            padding: 1rem; /* Prevents box from touching screen edges */
+            padding: 1rem;
             box-sizing: border-box;
         }
         .login-box {

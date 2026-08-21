@@ -263,7 +263,6 @@
         font-size: 0.75rem;
     }
 
-    /* Hides the description text entirely on mobile */
     .card-content p {
         display: none; 
     }

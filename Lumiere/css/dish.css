@@ -108,7 +108,7 @@
 /* --- RESPONSIVE --- */
 @media (max-width: 900px) {
     .dish-section {
-        padding: 6rem 1rem 0rem 1rem; /* Top, Right, Bottom, Left */
+        padding: 6rem 1rem 0rem 1rem;
     }
 
     .dish-grid { 
@@ -120,12 +120,10 @@
         font-size: 2.5rem;
     }
 
-    /* Shrink the back link margin so it doesn't push content down too far */
     .back-link {
         margin-bottom: 1.5rem;
     }
 
-    /* Adjust badge spacing for smaller image */
     .badge {
         top: 1.5rem;
         left: 1.5rem;

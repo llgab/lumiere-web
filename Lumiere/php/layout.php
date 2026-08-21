@@ -118,83 +118,59 @@
     <!-- ========================================== -->
 
     <footer>
-
         <div class="container">
-
             <div class="footer-grid">
 
                 <!-- ABOUT -->
                 <div class="footer-col">
-
                     <h3>Lumière</h3>
-
                     <p>
                         Where light and shadow meet in a wholly immersive,
                         minimalist dining experience shaped by contemporary
                         French cuisine.
                     </p>
-
                 </div>
-
 
                 <!-- LOCATION -->
                 <div class="footer-col">
-
                     <span class="section-label">Location</span>
-
                     <p>123 Shadow Lane, Suite 4</p>
                     <p>New York, NY 10012</p>
-
                 </div>
-
 
                 <!-- HOURS -->
                 <div class="footer-col">
-
                     <span class="section-label">Hours</span>
-
                     <p>Mon - Thu: 5pm - 10pm</p>
                     <p>Fri - Sat: 5pm - 11pm</p>
                     <p>Sun: Closed</p>
-
                 </div>
 
-
-                <!-- CONNECT -->
+                <!-- EXPLORE & CONNECT -->
                 <div class="footer-col">
-
-                    <span class="section-label">Connect</span>
-
-                    <a href="#">Instagram</a>
-                    <a href="#">Facebook</a>
+                    <span class="section-label">Explore</span>
+                    <a href="home.php">Home</a>
+                    <a href="menu.php">Menu</a>
+                    <a href="about.php">About</a>
                     <a href="reservations.php">Reservations</a>
 
+                    <span class="section-label" style="display: block; margin-top: 1.5rem;">Connect</span>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
                 </div>
 
             </div>
 
-
             <!-- FOOTER BOTTOM -->
-
             <div class="footer-bottom">
-
                 <p>
-                    <a
-                        href="login.php"
-                        style="color: inherit; text-decoration: none;"
-                        title=""
-                    >&copy;</a>
-
+                    <!-- Sneaky Admin Login -->
+                    <a href="login.php" style="color: inherit; text-decoration: none;" title="">&copy;</a>
                     2026 Lumière Restaurant. All rights reserved. |
-
                     *This is a fictional concept website for educational/portfolio purposes only.*
-
                 </p>
-
             </div>
-
         </div>
-
     </footer>
 
 

@@ -273,17 +273,17 @@
     }
 
     .cards-grid {
-        grid-template-columns: 1fr; /* Stacks them one under the other */
+        grid-template-columns: 1fr;
         gap: 2rem;
     }
 
     .card {
-        max-width: 400px; /* Prevents cards from getting huge on tablets/large phones */
-        margin: 0 auto; /* Centers the smaller cards */
+        max-width: 400px;
+        margin: 0 auto;
     }
 
     .card img {
-        height: 200px; /* Shrinks the image height to save vertical space */
+        height: 200px;
     }
 
     /* --- CHEF STATS (Side-by-side) --- */

@@ -76,7 +76,7 @@ ob_start();
                 <h2>Captured Moments</h2>
             </div>
             <div class="gallery-grid">
-                <!-- 1. Fixed square image -->
+                <!-- 1. Square image -->
                 <img src="../img/gal1.jpg" alt="Lumière dining room" class="gallery-img square">
 
                 <!-- 2. Tall image -->
@@ -98,7 +98,7 @@ ob_start();
 // 2. Save the captured content into the variable
 $page_content = ob_get_clean();
 
-// 3. Define the page details (this triggers the nav active state and sets the title/CSS)
+// 3. Define the page details (triggers the nav active state and sets the title/CSS)
 $current_page = "about"; 
 $page_title = "Lumière | About";
 $page_css = "../css/about.css";

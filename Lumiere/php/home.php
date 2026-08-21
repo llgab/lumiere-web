@@ -77,9 +77,8 @@ ob_start();
                 <?php endif; ?>
             </div>
 
-            <!-- NEW: Button to full menu -->
             <div style="text-align: center; margin-top: 3.5rem;">
-                <a href="menu.php" class="btn btn-secondary">View Full Menu</a>
+                <a href="menu.php" class="btn">View Full Menu</a>
             </div>
             
         </section>

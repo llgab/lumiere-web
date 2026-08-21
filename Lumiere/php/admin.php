@@ -157,7 +157,7 @@ $dishes = $dishStmt->fetchAll(PDO::FETCH_ASSOC);
                 text-align: center;
             }
 
-            /* Stack panel headers (like the "Add New Dish" button) */
+            /* Stack panel headers */
             .panel-header {
                 flex-direction: column;
                 align-items: stretch;
@@ -168,7 +168,7 @@ $dishes = $dishStmt->fetchAll(PDO::FETCH_ASSOC);
                 text-align: center;
             }
 
-            /* THE TABLE FIX: Horizontal scrolling */
+            /* Horizontal scrolling */
             .panel {
                 padding: 1rem;
                 overflow-x: auto; /* Enables sideways swiping */

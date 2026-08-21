@@ -138,7 +138,7 @@
     margin-bottom: 3rem;
 }
 
-/* --- GALLERY SECTION (DESKTOP MASONRY GRID) --- */
+/* --- GALLERY SECTION (DESKTOP GRID) --- */
 .gallery-section {
     padding: 4rem 2rem 8rem 2rem;
 }
@@ -185,7 +185,7 @@
     .gallery-img.tall { grid-column: span 1; }
 }
 
-/* --- RESPONSIVE MOBILE STYLES (YOUR FIXES) --- */
+/* --- RESPONSIVE MOBILE STYLES --- */
 @media (max-width: 600px) {
     .hero-about h1 { font-size: 2.5rem; }
     
@@ -204,7 +204,7 @@
 
     /* 2. CONVERT GALLERY GRID TO HORIZONTAL SCROLL ON MOBILE */
     .gallery-grid { 
-        display: flex; /* Overrides the desktop grid */
+        display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;

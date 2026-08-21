@@ -91,7 +91,7 @@ textarea {
     font-family: var(--font-body);
     font-size: 0.9rem;
     transition: border-color 0.3s ease;
-    border-radius: 0; /* Keep it sharp and minimalist */
+    border-radius: 0;
 }
 
 input:focus,
@@ -101,20 +101,17 @@ textarea:focus {
     border-color: var(--accent-gold);
 }
 
-/* Make placeholder text slightly darker */
 input::placeholder,
 textarea::placeholder {
     color: #444;
 }
 
-/* Fix calendar icon color for date input in webkit */
 ::-webkit-calendar-picker-indicator {
     filter: invert(1);
     opacity: 0.5;
     cursor: pointer;
 }
 
-/* --- CONFIRMATION SECTION --- */
 .confirmation-section {
     margin-top: 3rem;
     padding-top: 2rem;
@@ -154,32 +151,27 @@ textarea::placeholder {
 
 /* --- RESPONSIVE ADJUSTMENTS --- */
 @media (max-width: 768px) {
-    /* 1. Shrink massive hero padding */
     .hero-reservations {
         padding: 7rem 1rem 3rem 1rem;
     }
 
-    /* 2. Shrink page padding to fit mobile screens */
     .reservation-section {
         padding: 3rem 1rem 4rem 1rem;
     }
 
-    /* 3. Reduce inner box padding to maximize input space */
     .form-wrapper {
         padding: 1.5rem;
     }
     
-    /* 4. Stack grid columns */
     .form-grid-3, .form-grid-2 {
         grid-template-columns: 1fr;
-        gap: 0; /* Removing gap because .form-group already has margin-bottom */
+        gap: 0;
     }
     
     .hero-reservations h1 {
         font-size: 2.5rem;
     }
 
-    /* 5. Make inputs slightly more compact */
     input[type="text"],
     input[type="email"],
     input[type="tel"],
