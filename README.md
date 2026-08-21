@@ -40,6 +40,8 @@ O **Lumière** é uma aplicação web full-stack desenvolvida como projeto de po
 - **Back-end:** PHP (using PDO)
 - **Database:** MySQL
 
+---
+
 ### Demonstração do Projeto / Project Demonstration
 
 **Desktop video:**
